@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<title>FLAVIUS 360 CAMERA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">FLAVIUS <span>360</span></div>
+  <div class="tagline">See the World in Every Direction.</div>
+</header>
+<main>
+  <section class="viewer-card">
+    <div class="section-head"><h1>Vizualizare panoramică</h1><span id="viewStatus">Pregătit</span></div>
+    <div id="viewer" tabindex="0" aria-label="Vizualizator panoramic. Trage cu degetul sau mouse-ul pentru a roti.">
+      <div id="panorama">Încarcă o fotografie panoramică pentru a începe</div>
+      <div class="viewer-help">Trage cu degetul sau mouse-ul pentru rotire · Roata mouse-ului pentru zoom</div>
+    </div>
+    <div class="controls">
+      <label class="file-btn">Deschide panorama<input id="panoInput" type="file" accept="image/*"></label>
+      <button id="resetView" class="secondary">Resetează perspectiva</button>
+    </div>
+  </section>
+
+  <section class="camera-card">
+    <div class="section-head"><h2>Cameră foto / video</h2><span id="cameraStatus">Camera oprită</span></div>
+    <video id="camera" autoplay playsinline muted></video>
+    <div class="controls wrap">
+      <button id="startCamera">Pornește camera</button>
+      <button id="switchCamera" class="secondary" disabled>Schimbă camera</button>
+      <button id="takePhoto" disabled>Fotografie</button>
+      <button id="startVideo" disabled>Începe video</button>
+      <button id="stopVideo" class="danger" disabled>Oprește video</button>
+    </div>
+    <canvas id="photoCanvas" hidden></canvas>
+    <p class="note">Camera funcționează pe HTTPS sau localhost și numai după ce acorzi permisiunea. Înregistrarea video folosește camera dispozitivului; nu creează automat un film sferic 360°.</p>
+  </section>
+
+  <section class="gallery-card">
+    <div class="section-head"><h2>Galerie</h2><button id="clearGallery" class="text-btn">Golește galeria</button></div>
+    <div id="gallery" class="gallery"><p class="empty">Fotografiile și videoclipurile realizate apar aici.</p></div>
+  </section>
+  <section class="share-card">
+    <h2>Distribuie</h2>
+    <p class="note">Exportă fișierele și distribuie-le prin aplicațiile instalate pe dispozitiv. Disponibilitatea depinde de browser și platformă.</p>
+    <button id="shareLatest" class="secondary" disabled>Distribuie ultimul fișier</button>
+  </section>
+</main>
+<footer>FLAVIUS 360 · Signea Flavius Nicolae &amp; GPT</footer>
+<script src="app.js"></script>
+</body>
+</html>
